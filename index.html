@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Core | Speakeasy Bar · Mui Ne</title>
+<meta name="description" content="The Core, Speakeasy Bar ẩn mình cạnh ne'hub tại Mũi Né. Analog Sound • Crafted Spirits • Unhurried Vibes.">
+<meta name="theme-color" content="#122419">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{colors:{'forest-green':'#122419','forest-light':'#1b3a2a','vintage-gold':'#d4af37','deep-brown':'#1e140d','warm-amber':'#ffb84d'},
+fontFamily:{playfair:['"Playfair Display"','serif'],inter:['Inter','sans-serif'],montserrat:['Montserrat','sans-serif']}}}}
+</script>
+<style>
+body{background:#122419;color:#fff;overflow-x:hidden}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid #d4af37;outline-offset:3px}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#122419}::-webkit-scrollbar-thumb{background:#d4af37;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* ===== Turntable ===== */
+.deck{position:relative;width:min(78vw,520px);aspect-ratio:1;margin-inline:auto}
+.deck::before{content:"";position:absolute;inset:-14%;background:radial-gradient(circle,rgba(255,184,77,.22),transparent 65%);pointer-events:none}
+.record{position:absolute;inset:0;border-radius:50%;
+ background:conic-gradient(from 20deg,transparent 0,rgba(255,255,255,.16) 8%,transparent 22%,transparent 50%,rgba(255,255,255,.16) 58%,transparent 72%),
+ repeating-radial-gradient(circle at center,#0c0c0c 0 2px,#171717 3px 4px);
+ box-shadow:0 0 0 6px #050505,0 30px 60px rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.8);
+ animation:spin 6s linear infinite;animation-play-state:paused}
+.deck.playing .record{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.label{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a5a3e,#122419 70%);border:2px solid rgba(212,175,55,.6);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.label img{width:78%;height:78%;object-fit:contain}
+.label .mono{font:600 clamp(.7rem,2.4vw,1.1rem)/1.1 'Playfair Display',serif;color:#d4af37;text-align:center;letter-spacing:.12em}
+.spindle{position:absolute;left:50%;top:50%;width:3.5%;aspect-ratio:1;transform:translate(-50%,-50%);background:#e8e2d0;border-radius:50%;z-index:2;box-shadow:0 0 0 3px #0c0c0c}
+.arm{position:absolute;right:-3%;top:4%;width:52%;height:2.2%;min-height:5px;transform-origin:96% 50%;transform:rotate(-3deg);transition:transform 1.2s cubic-bezier(.65,0,.35,1);z-index:3;pointer-events:none}
+.deck.playing .arm{transform:rotate(-20deg)}
+.arm i{position:absolute;inset:0;background:linear-gradient(#e8e2d0,#8b8472);border-radius:99px;box-shadow:0 6px 10px rgba(0,0,0,.6);pointer-events:none}
+.arm b#needle-btn{position:absolute;left:-3%;top:-125%;width:12%;min-width:26px;height:350%;min-height:20px;background:#161513;border:1.5px solid rgba(212,175,55,.4);border-radius:4px;pointer-events:auto;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.85);transition:background .4s,border-color .4s,box-shadow .4s,transform .2s}
+.arm b#needle-btn::after{content:"";width:46%;height:46%;border-radius:50%;background:#3a352c;transition:background .4s,box-shadow .4s}
+.deck.playing .arm b#needle-btn{background:linear-gradient(145deg,#3d2c10,#1f1608);border-color:#ffe082;box-shadow:0 0 18px rgba(255,184,77,.9),0 0 36px rgba(212,175,55,.55)}
+.deck.playing .arm b#needle-btn::after{background:#fff3c4;box-shadow:0 0 10px #ffb84d,0 0 18px #ffd54f}
+.arm b#needle-btn:hover{transform:scale(1.08)}
+.arm s{position:absolute;right:-3%;top:50%;width:11%;aspect-ratio:1;transform:translateY(-50%);background:radial-gradient(#e8e2d0,#555);border-radius:50%;box-shadow:0 0 0 4px #0c0c0c;pointer-events:none}
+
+/* ===== Typography ===== */
+#site p,#site h4{text-wrap:pretty}
+#site h1,#site h2,#site h3,#site h5{text-wrap:balance}
+#site .nw{white-space:nowrap}
+.sep{overflow:hidden}
+.sep ul{display:flex;flex-wrap:wrap;margin:0 0 0 -1rem;padding:0;list-style:none}
+.sep li{position:relative;padding-left:1rem;white-space:nowrap}
+.sep li::before{content:"";position:absolute;left:.4rem;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:#d4af37;opacity:.75}
+#site nav{padding-top:max(1rem,env(safe-area-inset-top))}
+#site nav button{white-space:nowrap}
+@supports(height:100svh){html .min-h-screen{min-height:100svh}}
+
+/* ===== Booking form ===== */
+.bk{display:block;width:100%;margin-top:.4rem;background:transparent;border:0;border-bottom:1px solid rgba(212,175,55,.4);padding:.7rem 0;color:#fff;font:400 1rem Inter,sans-serif;color-scheme:dark;border-radius:0;outline:0;transition:border-color .3s;min-height:2.9rem;-webkit-appearance:none;appearance:none;text-align:left}
+.bk:focus{border-color:#d4af37}
+.bk::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+
+/* ===== Find us ===== */
+.find-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,184,77,.12),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(212,175,55,.07),transparent 55%);pointer-events:none}
+.qr-frame{position:relative;width:min(72vw,300px);margin-inline:auto;padding:14px;border-radius:1.1rem;background:linear-gradient(145deg,#f7f3e8,#e9e2cf);box-shadow:0 0 0 1px rgba(212,175,55,.55),0 24px 60px rgba(0,0,0,.55),0 0 70px rgba(255,184,77,.16)}
+.qr-frame img{display:block;width:100%;height:auto;border-radius:.5rem;image-rendering:pixelated}
+.qr-frame i{position:absolute;width:22px;height:22px;border:2px solid #d4af37;pointer-events:none}
+.qr-frame i:nth-of-type(1){top:-9px;left:-9px;border-right:0;border-bottom:0;border-top-left-radius:8px}
+.qr-frame i:nth-of-type(2){top:-9px;right:-9px;border-left:0;border-bottom:0;border-top-right-radius:8px}
+.qr-frame i:nth-of-type(3){bottom:-9px;left:-9px;border-right:0;border-top:0;border-bottom-left-radius:8px}
+.qr-frame i:nth-of-type(4){bottom:-9px;right:-9px;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.fu-row{display:flex;gap:1rem;align-items:flex-start;padding:1.1rem 0;border-bottom:1px solid rgba(212,175,55,.16)}
+.fu-row:last-of-type{border-bottom:0}
+.fu-ic{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid rgba(212,175,55,.45);display:flex;align-items:center;justify-content:center;color:#d4af37;background:rgba(212,175,55,.06)}
+.fu-ic svg{width:1.15rem;height:1.15rem}
+.fu-btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font:500 .78rem Inter,sans-serif;letter-spacing:.1em;padding:.85rem 1.5rem;border-radius:999px;transition:background .25s,color .25s,border-color .25s;cursor:pointer;text-decoration:none;white-space:nowrap}
+.fu-btn svg{width:1rem;height:1rem}
+.fu-btn.pri{background:#d4af37;color:#122419;border:1px solid #d4af37}
+.fu-btn.pri:hover{background:#ffb84d;border-color:#ffb84d}
+.fu-btn.sec{color:#d4af37;border:1px solid rgba(212,175,55,.55);background:transparent}
+.fu-btn.sec:hover{background:rgba(212,175,55,.12)}
+</style>
+</head>
+<body class="selection:bg-vintage-gold selection:text-forest-green">
+
+<div id="site" class="bg-forest-green min-h-screen w-full">
+  <nav class="fixed top-0 w-full z-[100] px-4 md:px-8 py-4 flex justify-between items-center bg-gradient-to-b from-black/85 to-transparent">
+    <a href="#top" class="font-playfair text-vintage-gold tracking-[.2em] text-sm md:text-base">THE CORE</a>
+    <div class="flex items-center gap-2">
+      <a href="#find-us" class="hidden sm:inline-flex font-inter text-xs md:text-sm text-gray-300 bg-black/40 px-4 py-2 rounded-full border border-gray-700 hover:border-vintage-gold hover:text-vintage-gold backdrop-blur-md transition" data-t>Tìm đến</a>
+      <button data-lang type="button" aria-label="Tiếng Việt / English" class="font-inter text-xs md:text-sm text-gray-400 bg-black/40 px-4 py-2 rounded-full border border-gray-700 hover:border-vintage-gold backdrop-blur-md transition"><span data-l="vi">VI</span> / <span data-l="en">EN</span></button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="top" class="relative min-h-screen flex items-center overflow-hidden border-b border-vintage-gold/10 px-6 pt-28 pb-16">
+    <div class="absolute inset-0 bg-[url('IMG_1794496966781_1794570707293.jpg')] bg-cover bg-center opacity-10 mix-blend-luminosity"></div>
+    <div class="relative z-10 w-full max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+      <div id="deck" class="deck" aria-label="Đĩa than với logo The Core">
+        <div class="record">
+          <div class="label"><img id="logo" src="logo.png" alt="Logo The Core" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'mono',innerHTML:'THE<br>CORE'}))"></div>
+        </div>
+        <div class="spindle"></div>
+        <div class="arm"><i></i><b id="needle-btn" role="button" tabindex="0" aria-label="Bật / tắt nhạc" title="Bật / tắt nhạc"></b><s></s></div>
+      </div>
+      <div class="text-center lg:text-left">
+        <p class="font-inter text-warm-amber tracking-[.4em] uppercase text-xs md:text-sm mb-5" data-t>Mũi Né, Việt Nam</p>
+        <h1 class="font-playfair text-vintage-gold leading-none text-6xl sm:text-7xl xl:text-8xl drop-shadow-2xl">The Core</h1>
+        <h2 class="font-playfair italic text-xl md:text-3xl text-gray-300 mt-4">Speakeasy Bar</h2>
+        <div class="w-20 h-px bg-vintage-gold/50 my-8 mx-auto lg:mx-0"></div>
+        <p class="font-inter font-light text-gray-400 leading-relaxed max-w-md mx-auto lg:mx-0 text-base md:text-lg"><span class="block sm:inline whitespace-nowrap">Analog Sound</span><span class="hidden sm:inline"> • </span><span class="block sm:inline whitespace-nowrap">Crafted Spirits</span><span class="hidden sm:inline"> • </span><span class="block sm:inline whitespace-nowrap">Unhurried Vibes</span></p>
+      </div>
+    </div>
+    <a href="#story" aria-label="Cuộn xuống" class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-vintage-gold/60">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg></a>
+  </section>
+
+  <!-- Story -->
+  <section id="story" class="py-24 md:py-32 bg-deep-brown">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-20 md:mb-28 reveal">
+        <h3 class="font-playfair text-4xl md:text-5xl text-vintage-gold mb-6 text-balance" data-t>Linh Hồn Của Thời Gian</h3>
+        <p class="font-inter font-light text-gray-400 leading-relaxed text-base md:text-lg text-balance" data-t>Bên dưới ánh đèn mờ ảo, mỗi đồ vật tại The Core đều là một chứng nhân tĩnh lặng. Một bộ sưu tập ký ức được sắp đặt cẩn thận, chờ đợi những ai tinh tế lắng nghe.</p>
+      </div>
+      <div id="story-list" class="space-y-20 md:space-y-28"></div>
+    </div>
+  </section>
+
+  <!-- Đặt chỗ -->
+  <section id="booking" class="py-24 md:py-28 bg-deep-brown border-t border-vintage-gold/10">
+    <div class="max-w-2xl mx-auto px-6">
+      <div class="text-center mb-12 reveal">
+        <h3 class="font-playfair text-4xl md:text-5xl text-vintage-gold mb-4" data-t>Đặt Chỗ</h3>
+        <p class="font-inter font-light text-gray-400 leading-relaxed text-base md:text-lg text-balance" data-t>Để chúng mình chuẩn bị trước chỗ ngồi nha.</p>
+        <div class="w-24 h-px bg-vintage-gold/50 mx-auto mt-8"></div>
+      </div>
+      <form id="book" class="grid sm:grid-cols-3 gap-x-6 gap-y-8 reveal" novalidate>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+        <label class="sm:col-span-3 block font-inter text-sm text-gray-400"><span data-t>Tên</span>
+          <input name="guest" type="text" required autocomplete="name" class="bk">
+        </label>
+        <label class="sm:col-span-3 block font-inter text-sm text-gray-400"><span data-t>Email</span>
+          <input name="email" type="email" required autocomplete="email" inputmode="email" class="bk">
+        </label>
+        <label class="block font-inter text-sm text-gray-400"><span data-t>Số lượng người</span>
+          <input name="guests" type="number" min="1" max="15" inputmode="numeric" required class="bk">
+        </label>
+        <label class="block font-inter text-sm text-gray-400"><span data-t>Ngày</span>
+          <input name="date" type="date" required class="bk">
+        </label>
+        <label class="block font-inter text-sm text-gray-400"><span data-t>Giờ</span>
+          <input name="time" type="time" required class="bk">
+        </label>
+        <div class="sm:col-span-3 text-center pt-2">
+          <button type="submit" class="font-inter text-sm tracking-widest text-forest-green bg-vintage-gold hover:bg-warm-amber disabled:opacity-60 transition px-10 py-3 rounded-full" data-t>Gửi đặt chỗ</button>
+          <p id="book-st" role="status" aria-live="polite" class="font-inter text-sm text-gray-300 mt-5 min-h-[1.5rem]"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="py-24 md:py-32 bg-forest-light border-t border-vintage-gold/10">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16 md:mb-20 reveal">
+        <h3 class="font-playfair text-4xl md:text-5xl text-vintage-gold mb-4" data-t>Thực Đơn</h3>
+        <p class="font-inter text-gray-400 uppercase tracking-widest text-xs md:text-sm" data-t>Chất xúc tác cho những câu chuyện</p>
+        <div class="w-24 h-px bg-vintage-gold/50 mx-auto mt-8"></div>
+      </div>
+      <div id="menu" class="md:columns-2 md:gap-20"></div>
+    </div>
+  </section>
+
+  <!-- Find us (cuối trang) -->
+  <section id="find-us" class="relative py-24 md:py-32 bg-forest-green border-t border-vintage-gold/10 overflow-hidden" aria-labelledby="find-title">
+    <div class="find-glow"></div>
+    <div class="relative max-w-5xl mx-auto px-6">
+      <div class="text-center mb-14 md:mb-20 reveal">
+        <p class="font-inter text-warm-amber tracking-[.4em] uppercase text-xs md:text-sm mb-4" data-t>Tìm đến The Core</p>
+        <h3 id="find-title" class="font-playfair text-4xl md:text-5xl text-vintage-gold mb-4" data-t>Find Us</h3>
+        <p class="font-playfair italic text-gray-300 text-base md:text-xl max-w-xl mx-auto text-balance" data-t>Cánh cửa nhỏ nằm ngay cạnh ne'hub, dành cho những ai có duyên.</p>
+        <div class="w-24 h-px bg-vintage-gold/50 mx-auto mt-8"></div>
+      </div>
+
+      <div class="grid md:grid-cols-[minmax(0,320px)_1fr] gap-12 md:gap-20 items-center">
+        <figure class="reveal text-center">
+          <div class="qr-frame">
+            <i></i><i></i><i></i><i></i>
+            <img src="data:image/png;base64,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" width="320" height="320" alt="Mã QR dẫn tới trang web ne'hub x The Core" data-alt>
+          </div>
+          <figcaption class="mt-7 font-inter text-[11px] md:text-xs tracking-[.35em] uppercase text-vintage-gold" data-t>Quét để ghé thăm</figcaption>
+          <p class="mt-1.5 font-inter font-light text-xs text-gray-500" data-t>Dùng camera điện thoại để mở trang của tụi mình</p>
+        </figure>
+
+        <div class="reveal">
+          <div class="fu-row">
+            <span class="fu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div>
+              <h4 class="font-playfair text-lg text-white" data-t>Địa chỉ</h4>
+              <p class="font-inter font-light text-gray-400 text-sm md:text-base leading-relaxed mt-1" id="addr" data-t>Khu phố 1, đường Nguyễn Tấn Định, Hàm Tiến, Mũi Né</p>
+            </div>
+          </div>
+          <div class="fu-row">
+            <span class="fu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div>
+              <h4 class="font-playfair text-lg text-white" data-t>Giờ mở cửa</h4>
+              <p class="font-inter font-light text-gray-400 text-sm md:text-base leading-relaxed mt-1"><span class="text-vintage-gold font-normal">20:00 – 02:00</span> <span data-t>mỗi đêm</span></p>
+            </div>
+          </div>
+          <div class="fu-row">
+            <span class="fu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+            <div>
+              <h4 class="font-playfair text-lg text-white" data-t>Cách tìm</h4>
+              <p class="font-inter font-light text-gray-400 text-sm md:text-base leading-relaxed mt-1" data-t>Đi qua cổng ne'hub co-working space, rẽ vào lối nhỏ bên hông, cánh cửa vòm gỗ ở cuối hẻm.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-7">
+            <a class="fu-btn pri" href="https://maps.app.goo.gl/J18k2h7i2Zd39XSt6" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg><span data-t>Chỉ đường</span></a>
+            <button type="button" id="copy-addr" class="fu-btn sec">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span id="copy-t" data-t>Sao chép địa chỉ</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-forest-green py-12 text-center border-t border-white/5 px-6">
+    <h5 class="font-playfair text-vintage-gold text-2xl mb-2">The Core</h5>
+    <p class="font-inter text-gray-400 text-xs tracking-widest uppercase mb-6" data-t>Speakeasy Bar · Mũi Né</p>
+    <p class="font-inter text-gray-500 text-sm">&copy; 2026 The Core. Pretty memories in our heart.</p>
+  </footer>
+</div>
+
+<!-- Nhạc: đặt the-core-music.mp3 cạnh index.html. Không có file thì dùng tiếng đĩa than tổng hợp. -->
+<audio id="bgm" src="the-core-music.mp3" loop preload="auto"></audio>
+
+<script>
+const $=id=>document.getElementById(id);
+const deck=$('deck'),bgm=$('bgm');
+
+/* ---------- Content ---------- */
+const story=[
+ ['IMG_1794496966647_1794570706224.jpg','Retro Record Player','Giai Điệu Khép Kín','Âm thanh mộc mạc phát ra từ chiếc loa Marshall lấp đầy khoảng không. Kế bên là đầu đĩa than và chiếc vỏ bìa đĩa sờn góc <i>“Music for the Cocktail Hour”</i> của Frankie Carle. Những tiếng lạo xạo của kim than hòa cùng tiếng lanh canh của đá lạnh trong ly tạo nên một bản nhạc nền hoài niệm không thể tìm thấy ở bất kỳ nơi nào khác.'],
+ ['IMG_1794496966781_1794570707293.jpg','The Core Bar Counter','Sau Mặt Quầy Gỗ Ấm','Dưới ánh đèn vàng trầm ấm, những hàng chai thủy tinh ánh lên sắc hổ phách trên kệ gỗ sẫm màu. Trên mặt quầy, bình lắc shaker, chiếc thìa khuấy cùng những chai Vermouth và Campari nằm lặng lẽ chờ đợi. Đó là nơi mọi cuộc trò chuyện bắt đầu—khi tiếng đá chạm thành ly khẽ vang lên, và mỗi ly cocktail được rót ra như một lời thủ thỉ dành riêng cho đêm muộn.'],
+ ['IMG_1794496966708_1794570706647.jpg','Classic Dial Phone','Cuộc Gọi Từ Quá Khứ','Dưới ngọn đèn chụp tỏa ánh sáng hổ phách, chiếc điện thoại quay số bằng nhựa đen bóng nằm lặng lẽ bên chai rượu rỗng. Không còn những tiếng chuông reo giật cục, nó giờ đây thu thập những tâm tư chưa nói, những lời thì thầm được gửi gắm vào không gian tĩnh lặng của quán.'],
+ ['IMG_1794496966726_1794570706798.jpg','Vintage White Vespa','Chiếc Vespa Trắng Cổ Điển','Nằm ẩn mình trong góc khuất, chiếc Vespa màu trắng kem ánh lên dưới ngọn đèn vàng hắt ra từ bức tường thô ráp. Nó không còn bon bon trên những cung đường đầy cát của Mũi Né, mà dừng chân tại đây như một biểu tượng của những chuyến đi không hẹn ngày về, của sự tự do và phóng khoáng thập niên cũ.']
+];
+const renderStory=()=>$('story-list').innerHTML=story.map(([src,alt,h,p],i)=>`
+ <div class="grid md:grid-cols-2 gap-8 md:gap-20 items-center reveal">
+  <div class="relative group ${i%2?'':'md:order-2'}">
+   <div class="absolute -inset-2 bg-gradient-to-r from-vintage-gold to-transparent opacity-20 group-hover:opacity-40 blur transition duration-1000"></div>
+   <img src="${src}" alt="${alt}" loading="lazy" class="relative w-full aspect-[4/3] object-cover rounded-sm border border-white/5 grayscale-[20%] sepia-[10%] transition duration-700 group-hover:grayscale-0">
+  </div>
+  <div class="${i%2?'':'md:order-1'}">
+   <h4 class="font-playfair text-2xl md:text-3xl text-vintage-gold mb-4 text-balance">${lang==='en'?SEN[i][0]:h}</h4>
+   <p class="font-inter font-light text-gray-400 leading-relaxed text-[15px] md:text-base max-w-prose">${lang==='en'?SEN[i][1]:p}</p>
+  </div>
+ </div>`).join('');
+
+const menu=[
+ ['Spirit-Forward Cocktails','Đậm đà • Đậm chất • Hương vị nồng nàn',[
+  ['God Father','','Scotch Whisky, Amaretto'],
+  ['Negroni','','Gin, Campari, Sweet Vermouth'],
+  ['Troya','','Scotch Whisky, Cointreau, Amaretto, Pink Grapefruit Liqueur, Lime Juice'],
+  ['Boulevardier','','Bourbon, Campari, Sweet Vermouth']]],
+ ['Citrus & Refreshing Cocktails','Chua dịu • Tươi mát • Dễ uống',[
+  ['Whisky Sour','','Bourbon, Lime Juice, Sugar, Egg White, Angostura Bitters'],
+  ['Daiquiri','','White Rum, Lime Juice, Sugar'],
+  ['Salty Dog','','Vodka, Pink Grapefruit Liqueur, Salt Rim'],
+  ['Side Car','','Brandy, Cointreau, Lemon Juice'],
+  ['Margarita','','Tequila, Cointreau, Sugar, Lime Juice'],
+  ['White Lady','','Gin, Cointreau, Lemon Juice, Egg White'],
+  ['Leap Year','','Gin, Cointreau, Rosso, Lemon Juice'],
+  ["Devil's Age",'','Gin, Cointreau, Campari, Lemon Juice'],
+  ['Long Island','','Vodka, Tequila, White Rum, Gin, Cointreau, Lemon Juice, Sugar, Coca-Cola']]],
+ ['Classic Mixers','Pha chế đơn giản • Dễ thưởng thức',[
+  ['Gin Tonic','','Gin, Tonic Water, Fresh Lime'],
+  ['Whiskey Coke','','Whiskey, Coca-Cola'],
+  ['Rum Coke','','White Rum, Coca-Cola, Fresh Lime Wedge'],
+  ['Vodka Soda / Tonic','','Vodka, Soda / Tonic Water, Lime'],
+  ['Jägerbomb','','Jägermeister Shot, Red Bull Energy'],
+  ['Tequila Sunrise','','Tequila, Orange Juice, Grenadine'],
+  ['Mojito','','White Rum, Lime Juice, Sugar, Mint, Soda']]],
+ ['House Spirits','Rượu nguyên chất • Serve kèm đá / Ly shot',[
+  ["Ballantine's Finest",'Ly · Chai','Scotch'],
+  ['Jim Beam','Ly · Chai','Bourbon'],
+  ["Jack Daniel's No.7",'Ly · Chai','Tennessee Whiskey'],
+  ['St Remy Brandy','Ly · Chai','Brandy'],
+  ['Bacardi Superior','Chai','White Rum'],
+  ['Bacardi Gold','Ly · Chai','Rum'],
+  ["Gordon's Dry Gin",'Chai','Gin'],
+  ['Bombay Sapphire','Chai','Gin'],
+  ['Jose Cuervo Especial','Ly · Chai','Tequila'],
+  ['Absolut Vodka','Ly · Chai','Vodka'],
+  ['Jägermeister','Ly · Chai','Herbal liqueur']]],
+ ['Beverages','Nước giải khát • Nước ép tươi • Bia ướp lạnh',[
+  ['Fresh Orange Juice','','Nước ép cam tươi vắt nguyên chất'],
+  ['Fresh Pineapple Juice','','Nước ép dứa tươi nhiệt đới'],
+  ['Fresh Limeade','','Nước chanh tươi pha truyền thống'],
+  ['Coca-Cola','',''],['Sprite','',''],['Red Bull','',''],['Soda / Tonic','',''],
+  ['Tiger Crystal','Silver','Ướp lạnh kèm lát chanh tươi'],
+  ['Corona Extra','','Ướp lạnh kèm lát chanh tươi']]],
+ ['Mocktails','Không cồn • Tươi mát • Dễ uống',[
+  ['Lemon Lime Bitter','','Lemon, Lime, Angostura Bitters, Sprite'],
+  ['Virgin Mojito','','Mint, Lime, Sugar, Club Soda'],
+  ['Pink Guava Mojito','','Pink Guava Cordial, Mint, Salt, Soda']]],
+ ['Finger Foods','Món nhắm nhẹ',[
+  ['Special Snack','','Snack đặc biệt chọn lọc theo ngày']]]
+];
+const segs=s=>'<ul>'+s.split(' • ').map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const nwc=s=>s.indexOf(', ')<0?s:s.split(', ').map((x,i,a)=>`<span class="nw">${x}${i<a.length-1?',':''}</span>`).join(' ');
+const renderMenu=()=>$('menu').innerHTML=menu.map(([t,s,it])=>`
+ <div class="reveal break-inside-avoid mb-14 md:mb-16">
+  <h4 class="font-playfair text-2xl text-white tracking-wide">${t}</h4>
+  <div class="sep font-inter font-light text-xs text-gray-400 mt-1 mb-5 pb-4 border-b border-vintage-gold/20">${segs(T(s))}</div>
+  <div class="space-y-6">${it.map(([n,k,d])=>`
+   <div><div class="flex items-baseline gap-3 flex-wrap"><span class="font-playfair text-lg text-vintage-gold">${n}</span>${k?`<span class="font-inter text-xs italic text-gray-400">${T(k)}</span>`:''}</div>${d?`<p class="font-inter font-light text-sm text-gray-400 mt-1.5 leading-relaxed">${nwc(T(d))}</p>`:''}</div>`).join('')}</div>
+ </div>`).join('');
+
+/* ---------- Language VI / EN ---------- */
+const SEN=[
+ ['A Closed Melody','Rustic sound from a Marshall speaker fills the room. Beside it sit the turntable and a worn-cornered sleeve of <i>“Music for the Cocktail Hour”</i> by Frankie Carle. The crackle of the needle mixed with the clink of ice in a glass makes a nostalgic soundtrack you won\'t find anywhere else.'],
+ ['Behind the Warm Wooden Bar','Under a dim golden glow, rows of glass bottles shimmer in amber tones along dark wooden shelves. Across the counter, cocktail shakers, bar spoons, and bottles of Vermouth and Campari sit quietly at the ready. It is where every conversation begins—when ice clinks softly against glass, and each poured drink feels like a secret whispered into the late night.'],
+ ['A Call from the Past','Beneath a lampshade casting amber light, a glossy black rotary phone sits quietly beside an empty bottle. It no longer rings sharply. Instead it gathers unspoken thoughts and whispers, entrusted to the still air of the bar.'],
+ ['The Vintage White Vespa','Tucked away in a quiet corner, the cream-white Vespa glows under the golden lamp spilling off a rough wall. It no longer hums along the sandy roads of Mui Ne. It rests here as a symbol of trips with no return date, and of the free spirit of decades past.']];
+const EN={
+ 'Mũi Né, Việt Nam':'Mui Ne, Vietnam','Speakeasy Bar · Mũi Né':'Speakeasy Bar · Mui Ne','Tìm đến':'Find us',
+ 'Linh Hồn Của Thời Gian':'The Soul of Time',
+ 'Bên dưới ánh đèn mờ ảo, mỗi đồ vật tại The Core đều là một chứng nhân tĩnh lặng. Một bộ sưu tập ký ức được sắp đặt cẩn thận, chờ đợi những ai tinh tế lắng nghe.':'Under the dim light, every object at The Core is a silent witness. A carefully arranged collection of memories, waiting for those who listen closely.',
+ 'Đặt Chỗ':'Book a Table','Để chúng mình chuẩn bị trước chỗ ngồi nha.':'Let us get your seat ready.',
+ 'Tên':'Name','Số lượng người':'Guests number','Ngày':'Date','Giờ':'Time','Gửi đặt chỗ':'Send reservation',
+ 'Thực Đơn':'Menu','Chất xúc tác cho những câu chuyện':'The catalyst for good stories',
+ 'Đậm đà • Đậm chất • Hương vị nồng nàn':'Rich • Bold • Full-bodied',
+ 'Chua dịu • Tươi mát • Dễ uống':'Tart • Fresh • Easy drinking',
+ 'Pha chế đơn giản • Dễ thưởng thức':'Simple serves • Easy to enjoy',
+ 'Rượu nguyên chất • Serve kèm đá / Ly shot':'Neat spirits • Served on ice / as a shot',
+ 'Nước giải khát • Nước ép tươi • Bia ướp lạnh':'Soft drinks • Fresh juices • Cold beer',
+ 'Không cồn • Tươi mát • Dễ uống':'Alcohol-free • Fresh • Easy drinking','Món nhắm nhẹ':'Light bites',
+ 'Ly · Chai':'Glass · Bottle','Chai':'Bottle',
+ 'Nước ép cam tươi vắt nguyên chất':'Freshly squeezed orange juice','Nước ép dứa tươi nhiệt đới':'Fresh tropical pineapple juice',
+ 'Nước chanh tươi pha truyền thống':'Traditional fresh limeade','Ướp lạnh kèm lát chanh tươi':'Served chilled with a fresh lime slice',
+ 'Snack đặc biệt chọn lọc theo ngày':'Special snack, picked fresh daily',
+ /* Find us */
+ 'Tìm đến The Core':'Come find The Core','Find Us':'Find Us',
+ "Cánh cửa nhỏ nằm ngay cạnh ne'hub, dành cho những ai có duyên.":"A small door right next to ne'hub, for those meant to be here.",
+ 'Quét để ghé thăm':'Scan to visit','Dùng camera điện thoại để mở trang của tụi mình':'Point your phone camera to open our page',
+ 'Địa chỉ':'Address','Khu phố 1, đường Nguyễn Tấn Định, Hàm Tiến, Mũi Né':'Khu phố 1, Nguyễn Tấn Định St., Hàm Tiến, Mui Ne',
+ 'Giờ mở cửa':'Opening hours','mỗi đêm':'every night','Cách tìm':'How to find us',
+ "Đi qua cổng ne'hub co-working space, rẽ vào lối nhỏ bên hông, cánh cửa vòm gỗ ở cuối hẻm.":"Walk through the ne'hub co-working space gate, take the narrow side path, and look for the arched wooden door at the end of the alley.",
+ 'Chỉ đường':'Get directions','Sao chép địa chỉ':'Copy address','Đã sao chép!':'Copied!',
+ 'Mã QR dẫn tới trang web ne\'hub x The Core':"QR code linking to the ne'hub x The Core website",
+ 'Tắt nhạc':'Music off','Bật nhạc':'Music on','Đang gửi…':'Sending…',
+ 'Cảm ơn bạn! Tụi mình đã nhận thông tin và sẽ giữ chỗ cho bạn.':'Thank you! We have your details and will hold your table.',
+ 'Chưa gửi được. Bạn thử lại hoặc':"Couldn't send. Please try again or",'gửi qua email':'email us',' nhé.':'.'};
+let lang='vi';
+try{lang=localStorage.getItem('lang')==='en'?'en':'vi'}catch(_){}
+const T=s=>lang==='en'&&EN[s]||s;
+function applyLang(first){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(el=>{if(el.dataset.vi===undefined)el.dataset.vi=el.innerHTML;el.innerHTML=T(el.dataset.vi)});
+ document.querySelectorAll('[data-alt]').forEach(el=>{if(el.dataset.vi===undefined)el.dataset.vi=el.alt;el.alt=T(el.dataset.vi)});
+ renderStory();renderMenu();
+ if(!first)document.querySelectorAll('#story-list .reveal,#menu .reveal').forEach(e=>e.classList.add('in'));
+ document.querySelectorAll('[data-lang] [data-l]').forEach(e=>e.classList.toggle('text-vintage-gold',e.dataset.l===lang));
+ ui();
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=lang==='en'?'vi':'en';try{localStorage.setItem('lang',lang)}catch(_){}applyLang(false)});
+
+/* ---------- Music: bật/tắt bằng cục chữ nhật (đầu kim) trên đĩa than ---------- */
+let ctx,synth,playing=false;
+const hz=n=>440*2**((n-69)/12);
+const CH=[[48,[55,59,62,64]],[45,[55,59,60,64]],[50,[53,57,60,64]],[43,[59,62,64,65]],
+ [48,[55,59,62,64]],[41,[57,60,64,67]],[50,[53,57,60,64]],[43,[59,62,64,65]]];
+function startSynth(){
+ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+ if(ctx.state==='suspended')ctx.resume();
+ const sr=ctx.sampleRate,out=ctx.createGain();out.gain.value=.9;
+ const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.Q.value=.5;
+ const warm=ctx.createBiquadFilter();warm.type='lowshelf';warm.frequency.value=220;warm.gain.value=3;
+ lp.connect(warm);warm.connect(ctx.destination);
+ const il=Math.floor(sr*2.4),imp=ctx.createBuffer(2,il,sr);
+ for(let c=0;c<2;c++){const d=imp.getChannelData(c);for(let i=0;i<il;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/il,2.6)}
+ const rv=ctx.createConvolver();rv.buffer=imp;const wet=ctx.createGain();wet.gain.value=.3;
+ out.connect(lp);out.connect(rv);rv.connect(wet);wet.connect(lp);
+ const nz=ctx.createBuffer(1,sr,sr),nd=nz.getChannelData(0);for(let i=0;i<sr;i++)nd[i]=Math.random()*2-1;
+ const cb=ctx.createBuffer(1,sr*2,sr),cd=cb.getChannelData(0);
+ for(let i=0;i<cd.length;i++)cd[i]=Math.random()<.0004?(Math.random()*2-1)*.25:(Math.random()*2-1)*.0025;
+ const bed=ctx.createBufferSource();bed.buffer=cb;bed.loop=true;
+ const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=1200;
+ const bg=ctx.createGain();bg.gain.value=.6;bed.connect(hp);hp.connect(bg);bg.connect(out);bed.start();
+ const note=(t,n,g,dur,type,atk=.012)=>{const o=ctx.createOscillator(),e=ctx.createGain();o.type=type;o.frequency.value=hz(n);
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+atk);e.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(e);e.connect(out);o.start(t);o.stop(t+dur+.05)};
+ const keys=(t,n,g)=>{note(t,n,g,1.6,'sine');note(t,n+12,g*.22,.7,'sine');note(t,n+24,g*.05,.25,'sine')};
+ const brush=(t,f,g,dur)=>{const s=ctx.createBufferSource(),b=ctx.createBiquadFilter(),e=ctx.createGain();s.buffer=nz;b.type='bandpass';b.frequency.value=f;b.Q.value=.7;
+  e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(g,t+.01);e.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(b);b.connect(e);e.connect(out);s.start(t,Math.random()*.5);s.stop(t+dur+.02)};
+ const sd=60/72/2;let step=0,next=ctx.currentTime+.2;
+ const bar=(s,t)=>{const bi=(s>>3)%8,c=CH[bi],nx=CH[(bi+1)%8],ls=s%8;
+  if(ls===0){note(t,c[0],.2,1.1,'triangle',.02);note(t,c[0],.1,1.1,'sine',.02);
+   c[1].forEach(n=>note(t,n-12,.016,sd*8,'sine',.7))}
+  if(ls===4)note(t,c[0]+7,.14,.7,'triangle',.02);
+  if(ls===6)note(t,nx[0]+(nx[0]>c[0]?-1:1),.11,.4,'triangle',.02);
+  if(ls===0||ls===3||(ls===5&&Math.random()<.5))c[1].forEach((n,i)=>keys(t+i*.014,n,.04));
+  if(ls===2||ls===6)brush(t,2800,.035,.22);
+  if(ls%2&&Math.random()<.5)brush(t,6500,.014,.07);
+  if((ls===3||ls===5||ls===7)&&Math.random()<.4)keys(t,c[1][Math.floor(Math.random()*4)]+12,.03);
+ };
+ const sched=()=>{while(next<ctx.currentTime+.3){bar(step,next+(step%2?sd*.3:0));next+=sd;step++}};
+ sched();synth={out,bed,timer:setInterval(sched,70)};
+}
+function stopSynth(){if(!synth)return;clearInterval(synth.timer);synth.bed.stop();synth.out.disconnect();synth=null}
+async function play(){
+ if(playing)return;
+ try{await bgm.play()}catch(e){try{startSynth()}catch(_){}}
+ playing=true;ui();
+}
+function pause(){bgm.pause();stopSynth();playing=false;ui()}
+const needleBtn=$('needle-btn');
+function ui(){
+ deck.classList.toggle('playing',playing);
+ if(needleBtn){
+  const lbl=T(playing?'Tắt nhạc':'Bật nhạc');
+  needleBtn.setAttribute('aria-label',lbl);
+  needleBtn.setAttribute('aria-pressed',playing?'true':'false');
+  needleBtn.title=lbl;
+ }
+}
+let userPaused=false;
+needleBtn.onclick=e=>{e.stopPropagation();if(playing){userPaused=true;pause()}else{userPaused=false;play()}};
+needleBtn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();needleBtn.click()}};
+// Trình duyệt chặn tự phát nhạc: thử phát, nếu bị chặn thì phát ở lần chạm / cuộn đầu tiên
+const firstGesture=()=>{if(!userPaused&&!playing)play()};
+['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,firstGesture,{once:true,passive:true}));
+bgm.play().then(()=>{playing=true;ui()}).catch(()=>{});
+
+/* ---------- Đặt chỗ: gửi về nateaintchill@gmail.com qua FormSubmit ---------- */
+const MAIL='nateaintchill@gmail.com',bf=$('book'),bst=$('book-st');
+{const t=new Date();bf.elements.date.min=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+bf.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!bf.reportValidity())return;
+ const f=Object.fromEntries(new FormData(bf)),btn=bf.querySelector('button');
+ const sum=`${f.guest}, ${f.email}, ${f.guests} người, ${f.date} lúc ${f.time}`;
+ btn.disabled=true;bst.textContent=T('Đang gửi…');
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({'Tên':f.guest,email:f.email,'Số lượng người':f.guests,'Ngày':f.date,'Giờ':f.time,_honey:f._honey,_replyto:f.email,_subject:'Đặt chỗ The Core: '+sum,_template:'table',_captcha:'false'})});
+  const j=await r.json();
+  if(!r.ok||j.success==='false'||j.success===false){console.warn('FormSubmit:',j);throw 0}
+  bst.textContent=T('Cảm ơn bạn! Tụi mình đã nhận thông tin và sẽ giữ chỗ cho bạn.');bf.reset();
+ }catch(_){
+  bst.innerHTML=`${T('Chưa gửi được. Bạn thử lại hoặc')} <a class="text-vintage-gold underline" href="mailto:${MAIL}?subject=${encodeURIComponent('Đặt chỗ The Core')}&body=${encodeURIComponent(sum)}">${T('gửi qua email')}</a>${T(' nhé.')}`;
+ }
+ btn.disabled=false;
+});
+
+/* ---------- Find us: sao chép địa chỉ ---------- */
+{
+ const cb=$('copy-addr'),ct=$('copy-t');
+ cb.onclick=async()=>{
+  const txt=$('addr').textContent.trim();
+  try{await navigator.clipboard.writeText(txt)}catch(_){
+   const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(__){}ta.remove();
+  }
+  ct.textContent=T('Đã sao chép!');
+  clearTimeout(cb._t);cb._t=setTimeout(()=>{ct.innerHTML=T(ct.dataset.vi)},1800);
+ };
+}
+
+applyLang(true);
+/* ---------- Reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
